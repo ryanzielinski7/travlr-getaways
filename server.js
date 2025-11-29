@@ -2,7 +2,13 @@ const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
 
+// Load mongodb
+require('./app_server/models/db');
+
 const app = express();
+
+// Enable JSON parsing for API routes
+app.use(express.json());
 
 // Set up Handlebars view engine
 app.set('views', path.join(__dirname, 'app_server', 'views'));
@@ -20,3 +26,4 @@ const port = 3000;
 app.listen(port, () => {
   console.log(`Travlr Getaways running at http://localhost:${port}`);
 });
+
