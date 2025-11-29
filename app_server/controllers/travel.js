@@ -1,16 +1,18 @@
-const fs = require('fs');
-const path = require('path');
+const axios = require('axios');
 
-const travelList = (req, res) => {
-  // Read trips.json dynamically
-  const tripsFilePath = path.join(__dirname, '../../trips.json');
-  const tripsData = JSON.parse(fs.readFileSync(tripsFilePath, 'utf8'));
+const travelList = async (req, res) => {
+  try {
+    const response = await axios.get('http://localhost:3000/api/trips');
+    const trips = response.data;
 
-  res.render('travel', { 
-    title: 'Travlr Getaways',
-    trips: tripsData
-  });
+    res.render('travel', {
+      title: 'Travlr Getaways',
+      trips
+    });
+  } catch (err) {
+    console.log(err);
+    res.render('error', { message: 'Unable to load trips from API' });
+  }
 };
 
 module.exports = { travelList };
-

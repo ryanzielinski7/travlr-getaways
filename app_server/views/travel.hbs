@@ -25,10 +25,12 @@
             <ul id="sites">
               {{#each trips}}
               <li>
-                <img src="{{image}}" alt="{{destination}}">
-                <h2>{{destination}}</h2>
-                <p>{{description1}}</p>
-                <p>{{description2}}</p>
+                <h2>{{name}}</h2>
+                <p><strong>Code:</strong> {{code}}</p>
+                <p><strong>Length:</strong> {{length}} days</p>
+                <p><strong>Price:</strong> ${{price}}</p>
+                <p><strong>Rating:</strong> {{rating}}</p>
+                <p>{{description}}</p>
               </li>
               {{/each}}
             </ul>

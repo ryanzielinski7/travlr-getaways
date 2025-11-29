@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/ryanzielinski7/travlr-getaways#readme",
   "dependencies": {
+    "axios": "^1.13.2",
     "express": "^5.1.0",
     "hbs": "^4.2.0",
     "mongodb": "^7.0.0",
