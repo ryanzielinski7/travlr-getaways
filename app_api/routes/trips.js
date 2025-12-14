@@ -1,11 +1,17 @@
 const express = require('express');
 const router = express.Router();
-const tripsController = require('../controllers/trips');
+const passport = require('passport');
+const ctrlTrips = require('../controllers/trips');
 
-// GET all trips
-router.get('/trips', tripsController.tripsList);
+const jwtAuth = passport.authenticate('jwt', { session: false });
 
-// GET one trip by code
-router.get('/trips/:tripCode', tripsController.tripsFindByCode);
+// Public (no auth)
+router.get('/trips', ctrlTrips.tripsList);
+router.get('/trips/:tripid', ctrlTrips.tripsReadOne);
+
+// Protected (admin only)
+router.post('/trips', jwtAuth, ctrlTrips.tripsCreate);
+router.put('/trips/:tripid', jwtAuth, ctrlTrips.tripsUpdateOne);
+router.delete('/trips/:tripid', jwtAuth, ctrlTrips.tripsDeleteOne);
 
 module.exports = router;

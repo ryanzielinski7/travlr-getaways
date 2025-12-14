@@ -22,3 +22,4 @@ mongoose.connection.on('disconnected', () => {
 
 // Load the Trip model
 require('./trips');
+require('./users');
